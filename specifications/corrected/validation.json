@@ -1,0 +1,27 @@
+{
+  "validator": {
+    "name": "Swagger Validator (swagger-validator-v2, swagger-parser)",
+    "image": "swaggerapi/swagger-validator-v2:v2.1.9",
+    "endpoint": "POST /validator/debug",
+    "options": "defaults"
+  },
+  "validated_on": "2026-12-27T00:54:43+01:00",
+  "files": {
+    "genome-nexus-openapi.json": {
+      "messages": [],
+      "schemaValidationMessages": []
+    },
+    "genome-nexus-openapi.yaml": {
+      "messages": [],
+      "schemaValidationMessages": []
+    },
+    "genome-nexus-swagger.json": {
+      "messages": [],
+      "schemaValidationMessages": []
+    },
+    "genome-nexus-swagger.yaml": {
+      "messages": [],
+      "schemaValidationMessages": []
+    }
+  }
+}

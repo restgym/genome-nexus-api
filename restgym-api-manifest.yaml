@@ -1,0 +1,34 @@
+# RESTgym API manifest
+manifest_version: 1
+
+id: genome-nexus
+name: Genome Nexus
+version: "9c49938"                # commit of 12 August 2022 (its pom.xml computes the version from the tags of git)
+description: Annotation and interpretation of genetic variants in cancer.
+domain: life-sciences
+license: MIT
+repository: https://github.com/genome-nexus/genome-nexus
+technology:
+  language: java
+  framework: Spring Boot          # 2.2.1
+  database: MongoDB               # 6.0, in the container, with the data of Genome Nexus (GRCh37)
+
+original_specification:           # Swagger 2.0, served by the API at /v2/api-docs (springfox)
+  version: "2.0"
+  format: json
+  origin: generated
+  created_by: springfox 2.7.0
+  file: original/genome-nexus-swagger.json
+  source: "runtime: /v2/api-docs"
+
+authentication: none
+
+# The API answers its errors with an empty body, so all of them are the same failure. The other one is the page of Tomcat for
+# the methods that it does not implement (501)
+server_errors:
+  similarity_threshold: 0.7       # default
+
+# The annotations come from external services (Ensembl, MyVariant.info, OncoKB, RCSB PDB, Mutation Assessor): the container runs
+# a mock of them (mocks/genomics/), so the API needs no internet access
+requirements:
+  internet: false
